@@ -38,7 +38,7 @@ competence = "competence.cli:main"
 dev = [
     "httpx2==2.16.2",
     "pytest==9.2.0",
-    "ruff==0.17.1",
+    "ruff==0.17.6",
 ]
 
 [build-system]
