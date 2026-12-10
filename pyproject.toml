@@ -36,7 +36,7 @@ competence = "competence.cli:main"
 
 [dependency-groups]
 dev = [
-    "httpx2==2.16.2",
+    "httpx2==2.18.0",
     "pytest==9.2.0",
     "ruff==0.17.6",
 ]
