@@ -3,7 +3,7 @@
 from datetime import date
 from itertools import groupby
 from typing import Annotated
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 
 from fastapi import APIRouter, Form, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -20,7 +20,11 @@ def render(request: Request, name: str, context: dict, status_code: int = 200) -
 
 
 def see_other(url: str) -> RedirectResponse:
-    return RedirectResponse(url, status_code=303)
+    safe_url = url.replace("\\", "/")
+    parts = urlsplit(safe_url)
+    if parts.scheme or parts.netloc or not safe_url.startswith("/"):
+        safe_url = "/"
+    return RedirectResponse(safe_url, status_code=303)
 
 
 def is_htmx(request: Request) -> bool:
